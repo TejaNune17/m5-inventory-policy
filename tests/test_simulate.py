@@ -18,7 +18,8 @@ day  recv  demand  sold  lost  on_hand_end  position  order (arrives)
 import numpy as np
 import pytest
 
-from simulate import cycle_service_level, kpis, policy_params, simulate_series
+from simulate import (cycle_service_level, empirical_rop, kpis, policy_params, sample_lead_times, simulate_series,
+                      window_sums)
 
 DEMAND = np.array([2, 3, 1, 0, 4, 2, 2, 3, 1, 2])
 
@@ -70,6 +71,37 @@ def test_reproducible_with_seed():
     a = simulate_series(d, 10, 15, 5, 2.0, np.random.default_rng(7), 10)
     b = simulate_series(d, 10, 15, 5, 2.0, np.random.default_rng(7), 10)
     assert np.array_equal(a.on_hand_end, b.on_hand_end) and a.orders == b.orders
+
+
+def test_window_sums():
+    x = [0, 1, 2, 3, 4]
+    rng = np.random.default_rng(0)
+    s = window_sums(x, np.full(500, 2), rng)
+    # every 2-day run of x: 0+1, 1+2, 2+3, 3+4 -> {1, 3, 5, 7}, all reachable
+    assert set(np.unique(s)) == {1, 3, 5, 7}
+    # a run as long as x (or longer, capped) is the total
+    assert np.all(window_sums(x, np.array([5, 9]), rng) == 10)
+
+
+def test_empirical_rop_history():
+    # max of all 2-day sums of [0,1,2,3,4] is 7; median of {1,3,5,7} drawn evenly is between 3 and 5
+    lts = np.full(4000, 2)
+    assert empirical_rop(1.0, lts, np.random.default_rng(0), history=[0, 1, 2, 3, 4]) == pytest.approx(7)
+    assert 3 <= empirical_rop(0.5, lts, np.random.default_rng(0), history=[0, 1, 2, 3, 4]) <= 5
+
+
+def test_empirical_rop_forecast():
+    # zero errors: lead-time demand = d_bar * L exactly -> 2 * 3 = 6 at any service level
+    lts = np.full(100, 3)
+    assert empirical_rop(0.95, lts, np.random.default_rng(0), d_bar=2.0, errors=np.zeros(84)) == pytest.approx(6)
+    # large negative errors cannot push the reorder point below zero
+    assert empirical_rop(0.95, lts, np.random.default_rng(0), d_bar=0.1, errors=np.full(84, -5.0)) == 0.0
+
+
+def test_sample_lead_times_matches_engine_rule():
+    lts = sample_lead_times(3, 3.0, np.random.default_rng(0), 10000)
+    assert lts.min() >= 1
+    assert np.all(sample_lead_times(7, 0.0, np.random.default_rng(0), 50) == 7)
 
 
 def test_policy_params():

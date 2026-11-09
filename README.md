@@ -1,22 +1,23 @@
 # Inventory policy simulation on Walmart M5 data
 
-**Question:** given historical retail demand, what reorder policy reaches a 95% service level at the lowest total inventory cost, and how much does a forecast-driven policy beat a naive fixed policy?
+**Question:** given historical retail demand, what reorder policy reaches a 95% service level at the lowest total inventory cost, and how much does a forecast-driven policy beat simpler rules? Service level here means cycle service level (CSL): the share of order cycles with no lost sales.
 
-**Result** (1,000 item-store series, 364 days simulated daily, 7-day lead time):
+**Result** (1,000 item-store series, 364 days simulated daily, 7-day lead time, empirical safety stock, $20 per order):
 
-| Policy | Fill rate | Cycle service level | Total cost | vs naive |
-|---|---:|---:|---:|---:|
-| P0 naive (trailing 90 days) | 97.06% | 63.5% | $125,117 | 0.0% |
-| P1 static ROP/EOQ (full history) | 98.78% | 76.1% | $108,860 | -13.0% |
-| P2 forecast-driven (LightGBM, refreshed every 28 days) | 99.29% | 83.5% | $106,184 | -15.1% |
+| Policy | Fill rate | CSL | Total cost | vs static | 95% CI |
+|---|---:|---:|---:|---:|---|
+| P1 static (full history) | 99.36% | 88.4% | $111,424 | 0.0% | n/a |
+| P2 forecast-driven (LightGBM, refreshed every 28 days) | 99.43% | 84.8% | $106,844 | -4.1% | -5.7% to -2.8% |
+| P2_ma (same, moving-average forecast) | 98.98% | 78.5% | $116,756 | +4.8% | +2.2% to +7.6% |
 
-- The forecast-driven policy is 15.1% cheaper than the naive rule. Most of that (13.0 points) comes from estimating on the full history. The forecast adds 2.5% over the static policy, and its edge grows with longer lead times.
-- LightGBM did not beat ETS or a 28-day moving average on forecast accuracy (WAPE 0.759 vs 0.749 and 0.751).
-- No policy reaches a 95% cycle service level. The normal-approximation safety stock understates lead-time demand for intermittent series. All P1 and P2 settings exceed a 98% fill rate.
+- **95% CSL:** only the static policy with empirical safety stock reaches it: 95.5% CSL for $112,936 at a 99% target. The forecast-driven policy tops out at 92.6% to 94.3% CSL.
+- **At equal service the forecast pays:** at 90% achieved CSL, P2 costs 3.5% less than P1 at $20 per order, and 7.6% less at $2 per order.
+- **The gain is robust:** P2 beats P1 by 3.8% to 4.5% across 5 seeds, 4.1% to 6.3% across order costs from $1 to $20, and 3.5% to 5.0% across 9 lead-time scenarios. It is cheaper on 57.5% of series.
+- **Accuracy metrics did not pick the winner, inventory outcomes did.** WAPE ranks LightGBM last of the top three (0.759 vs 0.749 ETS). Revenue-weighted RMSSE ranks it first (0.743 vs 0.749). Driving the policy with LightGBM instead of a moving average cuts cost 8.5% (CI -10.9% to -6.5%).
 
-Limitation: M5 contains sales, not stock on hand. Inventory is simulated against observed sales treated as demand.
+Limitation: M5 contains sales, not stock on hand. Inventory is simulated against observed sales treated as demand. Costs are assumed; order cost is swept from $1 to $20 because it drives the results.
 
-![Service level vs total cost](docs/figures/service_cost_curve.png)
+![Cost vs achieved cycle service level](docs/figures/service_cost_curve.png)
 
 Dashboard screenshot: TBD (`powerbi/screenshots/01_executive.png`, built from `powerbi/README.md`).
 
@@ -32,8 +33,8 @@ Full write-up: [docs/case_study.md](docs/case_study.md). All numbers: [docs/resu
 | Data quality and reconciliation | `src/dq.py`, `sql/01_data_quality.sql` | [docs/dq_report.md](docs/dq_report.md) |
 | ABC-XYZ segmentation (SQL, cross-checked in Python) and 1,000-series sample | `src/segment.py`, `sql/02_abc_xyz.sql` | ![ABC-XYZ](docs/figures/abc_xyz_matrix.png) |
 | Forecasting: naive, seasonal naive, MA, ETS, LightGBM; rolling origin | `src/forecast.py`, `src/metrics.py` | ![WAPE](docs/figures/wape_by_model_xyz.png) |
-| Inventory simulation: 3 policies x 17 scenarios | `src/simulate.py` | `policy_results`, `policy_summary` |
-| Marts for Power BI, figures, results | `src/report.py`, `sql/03_marts.sql` | `powerbi/data/*.csv`, [docs/results.md](docs/results.md) |
+| Inventory simulation: 4 policies x 70 scenarios, 2 safety-stock methods | `src/simulate.py` | `policy_results`, `policy_summary` |
+| Marts for Power BI, figures, results | `src/report.py`, `sql/03_marts.sql` | `powerbi/data/` (CSV + Parquet), [docs/results.md](docs/results.md) |
 
 Assumptions: [docs/assumptions.md](docs/assumptions.md). Judgment calls: [docs/decisions.md](docs/decisions.md). Method: [docs/methodology.md](docs/methodology.md). Dashboard build guide and DAX: [powerbi/](powerbi/).
 
@@ -48,7 +49,7 @@ make all     # tests, download, load, DQ, segment, forecast, simulate, report
 
 `make test` runs the unit tests. They check metrics and the simulation against hand-computed examples, and check forecasting for leakage. Every constant is in `config/assumptions.yaml`.
 
-Measured on a 16-thread, 16 GB laptop: ingest 13.6 min, data quality 30 s, simulation 18 s. Forecasting (16 LightGBM trainings plus 4,000 ETS fits) is the longest step.
+Measured on a 16-thread, 16 GB laptop: ingest 13.6 min, data quality 30 s, simulation 111 s (70 scenarios), report 5 s. Forecasting (16 LightGBM trainings plus 4,000 ETS fits) is the longest step.
 
 ## Stack
 

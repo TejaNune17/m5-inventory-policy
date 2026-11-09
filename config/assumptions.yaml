@@ -71,8 +71,18 @@ inventory:
   naive_window_days: 90
   p2_error_window_blocks: 3        # P2 sigma_d = std of out-of-sample LightGBM errors over prior 3 blocks
   days_per_year: 365
+  safety_stock_methods: [normal, empirical]   # normal: z-formula; empirical: Monte Carlo lead-time demand quantile
+  headline_method: empirical       # method used for headline results
+  empirical_draws: 2000            # Monte Carlo draws per series per reorder point
+
+service_level_definition: cycle    # "95% service" = cycle service level (share of order cycles without a stockout)
+service_level_goal: 0.95           # the business question's target
 
 scenarios:
-  service_level_sweep: [0.85, 0.90, 0.925, 0.95, 0.97, 0.98, 0.99, 0.995]
+  service_level_sweep: [0.85, 0.90, 0.925, 0.95, 0.97, 0.98, 0.99, 0.995, 0.999]
+  sweep_order_costs: [2.0, 20.0]  # the service-level sweep is run at each of these order costs
+  order_costs: [1.0, 2.0, 5.0, 10.0, 20.0]   # order-cost sensitivity, cell service targets
   lead_times: [3, 7, 14]
   lead_time_sds: [0, 1, 3]       # full grid with lead_times: 9 scenarios
+  replicate_seeds: [1, 2, 3, 4]  # base scenario rerun with these seeds in addition to random_seed
+  bootstrap_resamples: 2000      # paired bootstrap over series for policy cost differences

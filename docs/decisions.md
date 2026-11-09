@@ -48,3 +48,18 @@ A series' first day with units > 0 is its launch. Earlier days are excluded (`v_
 
 ## D8. Marts for Power BI
 Mart CSVs are written to `powerbi/data/` and committed, so the dashboard can be built without rerunning the pipeline.
+
+## D9. Revisions after external review
+A reviewer found that the first write-up did not answer its own question and oversold the result. Changes:
+- **One definition of "95% service level": cycle service level (CSL).** It is what a safety-stock target is set for. Fill rate was above 95% in nearly every scenario and does not discriminate. The question is answered as "cheapest tested configuration whose achieved CSL is at least 95%", searched over target sweeps up to 99.9%.
+- **Empirical safety stock added** (`ss_method = empirical`). ROP = target quantile of Monte Carlo lead-time demand, using 2,000 draws per reorder point:
+    - Lead times are drawn exactly as in the simulation.
+    - P0/P1: demand is the sum over a random run of consecutive historical days.
+    - P2: forecast mean x lead time + a random run of past out-of-sample errors.
+  The normal z-formula is kept as `ss_method = normal`. The empirical method is the headline.
+- **Order-cost sensitivity.** S in {1, 2, 5, 10, 20}, plus the service-level sweep at S = 2 and S = 20. With S = 20 the median series orders twice a year, so conclusions at S = 20 alone were fragile.
+- **Headline is P2 vs P1, not P2 vs P0.** P0 (90-day window) is a weak baseline. Differences carry a paired bootstrap 95% CI over series (2,000 resamples, seed 42), the share of series where P2 is cheaper, and the spread over 5 seeds (42, 1, 2, 3, 4).
+- **Equal-service comparison.** Policy costs are also compared at the same achieved CSL (85%, 90%) by linear interpolation along each policy's sweep, since policies run at different CSL for the same target.
+- **P2_ma added**: P2 driven by the 28-day moving average and its own out-of-sample errors. It judges forecasts by inventory outcome.
+- **RMSSE added** (the M5 metric), unweighted and weighted by the series' revenue in the segmentation window. Accuracy is also split by whether ETS actually fit or fell back to the MA.
+- **mart_policy_results is written as Parquet** (280,000 rows). As CSV it would be too large to keep in git.

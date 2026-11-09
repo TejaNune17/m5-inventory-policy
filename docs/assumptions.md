@@ -54,6 +54,11 @@ Every value below is set in `config/assumptions.yaml`. None are measured. Change
 | `inventory.naive_window_days` | 90 | Spec. P0 uses the trailing 90 days. |
 | `inventory.p2_error_window_blocks` | 3 | P2 error std from the prior 84 days of out-of-sample errors. Short enough to adapt, long enough to be stable. |
 | `inventory.days_per_year` | 365 | Converts annual holding rate and demand. |
+| `inventory.safety_stock_methods` | normal, empirical | Normal is the textbook formula; empirical drops the normality assumption, which fails on intermittent demand. |
+| `inventory.headline_method` | empirical | It is the better-calibrated method: achieved CSL is closer to target. |
+| `inventory.empirical_draws` | 2000 | Enough draws for a stable 99th-percentile estimate per reorder point. |
+| `service_level_definition` | cycle | The business question's "service level" is CSL, the quantity safety stock targets. |
+| `service_level_goal` | 0.95 | From the business question. |
 | Initial inventory | reorder point, rounded up | Spec. |
 | Lost-sales cost | units lost x (price - unit cost) | Lost margin, not lost revenue, is the economic cost. Lost revenue is reported separately as `lost_sales_value`. |
 
@@ -61,5 +66,9 @@ Every value below is set in `config/assumptions.yaml`. None are measured. Change
 
 | Key | Value | Justification |
 |---|---|---|
-| `scenarios.service_level_sweep` | 85% to 99.5% | Spec. Uniform target applied to all series to trace the cost curve. |
+| `scenarios.service_level_sweep` | 85% to 99.9% | Spec range, extended to 99.9% to test whether any policy can reach 95% CSL. |
+| `scenarios.sweep_order_costs` | $2, $20 | The sweep at a low and a high order cost, because order cost shapes the curve. |
+| `scenarios.order_costs` | $1, $2, $5, $10, $20 | Order-cost sensitivity. $1 to $5 approximates weekly-style replenishment. |
+| `scenarios.replicate_seeds` | 1, 2, 3, 4 | Base scenario rerun with 4 more seeds to measure simulation noise. |
+| `scenarios.bootstrap_resamples` | 2000 | Paired bootstrap over series for 95% CIs on cost differences. |
 | `scenarios.lead_times` x `scenarios.lead_time_sds` | {3, 7, 14} x {0, 1, 3} | Spec. Full grid. |

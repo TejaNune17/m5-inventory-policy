@@ -38,6 +38,19 @@ def mase(actual, forecast, train, m: int = 7) -> float:
     return float(np.mean(np.abs(a - f)) / scale)
 
 
+def rmsse(actual, forecast, train) -> float:
+    """Root mean squared scaled error (M5 metric): sqrt(MSE / mean squared one-step naive error in train).
+    NaN if the scale is 0 or train has fewer than 2 points."""
+    y = np.asarray(train, float)
+    if len(y) < 2:
+        return float("nan")
+    scale = float(np.mean(np.diff(y) ** 2))
+    if scale == 0:
+        return float("nan")
+    a, f = np.asarray(actual, float), np.asarray(forecast, float)
+    return float(np.sqrt(np.mean((a - f) ** 2) / scale))
+
+
 # --- inventory policy --------------------------------------------------------
 
 def z_value(service_level: float) -> float:

@@ -43,21 +43,27 @@ Rolling origin with 4 folds, each forecasting 28 days. Models:
 4. ETS: Holt-Winters, additive weekly seasonality, no trend. Falls back to the moving average on sparse series.
 5. LightGBM: one global tweedie model across all sampled series, forecasting recursively. Features: lags 7/14/28; rolling mean and std over 7 and 28 days; day of week; month; event flag; SNAP flag; sell price; price change vs 4-week average; item, store, department, category, and state codes.
 
-Metrics: WAPE, bias, and MASE (seasonal period 7, scaled by in-sample seasonal naive error). MAPE is not used because most series have zero-sales days, where percentage error is undefined.
+Metrics:
+- WAPE and bias.
+- MASE: seasonal period 7, scaled by in-sample seasonal naive error.
+- RMSSE, the M5 metric: scaled by in-sample one-step naive squared error. Reported unweighted and weighted by series revenue.
+
+MAPE is not used because most series have zero-sales days, where percentage error is undefined. Accuracy is also split by whether ETS fit or fell back to the moving average, so "ETS vs MA" is not MA vs MA.
 
 ## Inventory simulation
 
-Continuous review (s, Q) checked daily, with lost sales. Run per series over the 364-day simulation window against actual daily demand.
+Continuous review (s, Q) checked daily, with lost sales. Run per series over the 364-day simulation window against actual daily demand. Order quantity in every policy: Q = EOQ = sqrt(2 D S / H), rounded up.
 
-- Safety stock: SS = z x sqrt(L x sigma_d^2 + d_bar^2 x sigma_L^2)
-- Reorder point: ROP = d_bar x L + SS
-- Order quantity: Q = EOQ = sqrt(2 D S / H), rounded up
+Reorder point, two safety-stock methods:
+- **Normal:** ROP = d_bar x L + z x sqrt(L x sigma_d^2 + d_bar^2 x sigma_L^2).
+- **Empirical (headline):** ROP = target quantile of 2,000 Monte Carlo draws of lead-time demand. Each draw samples a lead time exactly as the simulation does, then sums demand over that many consecutive days. For P0/P1 the days come from history. For P2 the draw is forecast mean x lead time + a run of past out-of-sample forecast errors.
 
-| Policy | d_bar and sigma_d | Update |
+| Policy | Demand estimate | Update |
 |---|---|---|
 | P0 naive | trailing 90 days before simulation | never |
 | P1 static | full post-launch history before simulation | never |
-| P2 forecast | LightGBM 28-day forecast mean; std of out-of-sample LightGBM errors over prior 84 days | every 28 days |
+| P2 forecast | LightGBM 28-day forecast mean; its out-of-sample errors over the prior 84 days | every 28 days |
+| P2_ma | 28-day moving average; its out-of-sample errors over the prior 84 days | every 28 days |
 
 Daily loop:
 1. Receive arrivals.
@@ -65,12 +71,20 @@ Daily loop:
 3. If on-hand plus on-order is at or below ROP, order Q with a sampled lead time.
 4. Accrue holding cost on end-of-day on-hand.
 
-Costs: holding (25% of unit cost per year), ordering ($20 per order), and lost margin (price minus unit cost per lost unit).
+Costs: holding (25% of unit cost per year), ordering ($20 per order in the base scenario), and lost margin (price minus unit cost per lost unit).
 
-Scenarios:
-- **Base:** cell service targets, L = 7, sigma_L = 1.
-- **Service-level sweep:** a uniform target from 85% to 99.5%.
+Service level means cycle service level (CSL): the share of orders with no lost sales during their lead time. The business question is answered as the cheapest tested configuration with achieved CSL of at least 95%.
+
+Scenarios, run for both safety-stock methods (70 in total):
+- **Base:** cell service targets, L = 7, sigma_L = 1, $20 per order.
+- **Service-level sweep:** a uniform target from 85% to 99.9%, at $2 and $20 per order.
+- **Order-cost sweep:** $1, $2, $5, $10, $20, cell targets.
 - **Lead-time grid:** L in {3, 7, 14} x sigma_L in {0, 1, 3}.
+- **Seed replicates:** base rerun with 4 more seeds.
+
+Uncertainty:
+- Policy cost differences get a 95% CI from a paired bootstrap over series (2,000 resamples).
+- Policies are also compared at equal achieved CSL, interpolated along each sweep.
 
 ## Limitation
 
@@ -79,7 +93,8 @@ M5 contains sales, not stock on hand. Inventory is simulated against observed sa
 ## Tests
 
 `pytest` covers:
-- Every metric against hand-computed values.
+- Every metric, including RMSSE, against hand-computed values.
 - The simulation engine against a hand-traced 10-day example.
 - Non-negative inventory and reproducibility.
+- Empirical reorder points: window sums, quantiles, the zero floor, and the lead-time sampling rule.
 - Leakage: training rows strictly precede the origin, and changing future values does not change features or LightGBM forecasts.

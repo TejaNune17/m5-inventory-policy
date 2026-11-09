@@ -10,6 +10,7 @@ Outputs: tables forecasts, fold_log, forecast_eval_detail, forecast_accuracy; do
 """
 from __future__ import annotations
 
+import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -190,28 +191,40 @@ def lgbm_origin(panel: Panel, origin: int, H: int, cfg: dict) -> tuple[np.ndarra
 def evaluate(panel: Panel, fc: pd.DataFrame, eval_origins) -> tuple[pd.DataFrame, pd.DataFrame]:
     ev = fc[fc["origin"].isin(eval_origins)].copy()
     ev["abs_err"] = (ev["actual"] - ev["forecast"]).abs()
+    ev["sq_err"] = (ev["actual"] - ev["forecast"]) ** 2
     ev["err"] = ev["forecast"] - ev["actual"]
     detail = ev.groupby(["model", "origin", "series_idx"]).agg(
         sum_abs_err=("abs_err", "sum"), sum_err=("err", "sum"), sum_actual=("actual", "sum"),
-        mae=("abs_err", "mean")).reset_index()
-    scales = {(i, o): metrics.mase_scale(history(panel, i, o), 7)
-              for i in range(panel.n) for o in eval_origins}
-    detail["mase_scale"] = [scales[(i, o)] for i, o in zip(detail.series_idx, detail.origin)]
+        mae=("abs_err", "mean"), mse=("sq_err", "mean")).reset_index()
+    hist = {(i, o): history(panel, i, o) for i in range(panel.n) for o in eval_origins}
+    mscale = {k: metrics.mase_scale(h, 7) for k, h in hist.items()}
+    rscale = {k: float(np.mean(np.diff(h) ** 2)) if len(h) > 1 else np.nan for k, h in hist.items()}
+    keys = list(zip(detail.series_idx, detail.origin))
+    detail["mase_scale"] = [mscale[k] for k in keys]
     detail["mase"] = np.where(detail["mase_scale"] > 0, detail["mae"] / detail["mase_scale"], np.nan)
-    detail = detail.merge(panel.static[["series_idx", "abc", "xyz", "cell", "cat_id"]], on="series_idx")
+    detail["rmsse_scale"] = [rscale[k] for k in keys]
+    detail["rmsse"] = np.where(detail["rmsse_scale"] > 0, np.sqrt(detail["mse"] / detail["rmsse_scale"]), np.nan)
+    # whether ETS actually fit this series-fold or fell back to the moving average
+    ets_status = fc[(fc.model == "ets") & fc.origin.isin(eval_origins)].groupby(["series_idx", "origin"])["method"].first()
+    detail["ets_status"] = [("ets_fitted" if ets_status.get(k) == "ets" else "ets_fallback") for k in keys]
+    detail = detail.merge(panel.static[["series_idx", "abc", "xyz", "cell", "cat_id", "revenue"]], on="series_idx")
 
     rows = []
-    groupings = {"all": None, "abc": "abc", "xyz": "xyz", "cat": "cat_id", "cell": "cell", "fold": "origin"}
+    groupings = {"all": None, "abc": "abc", "xyz": "xyz", "cat": "cat_id", "cell": "cell", "fold": "origin",
+                 "ets_status": "ets_status"}
     for gtype, col in groupings.items():
         keys = ["model"] + ([col] if col else [])
         for key, g in detail.groupby(keys):
             key = key if isinstance(key, tuple) else (key,)
             sa = g["sum_actual"].sum()
+            ok = g["rmsse"].notna()
             rows.append(dict(
                 group_type=gtype, group_value=str(key[1]) if col else "all", model=key[0],
                 wape=g["sum_abs_err"].sum() / sa if sa > 0 else np.nan,
                 bias=g["sum_err"].sum() / sa if sa > 0 else np.nan,
-                mase=g["mase"].mean(), n_series=g["series_idx"].nunique(), n_series_folds=len(g),
+                mase=g["mase"].mean(), rmsse=g["rmsse"].mean(),
+                wrmsse=float(np.average(g.loc[ok, "rmsse"], weights=g.loc[ok, "revenue"])) if ok.any() else np.nan,
+                n_series=g["series_idx"].nunique(), n_series_folds=len(g),
                 n_mase_undefined=int(g["mase"].isna().sum())))
     return detail, pd.DataFrame(rows)
 
@@ -234,6 +247,16 @@ def plot_wape(acc: pd.DataFrame, out) -> None:
     plt.close()
 
 
+def write_eval(con, cfg, panel, fc, eval_origins) -> pd.DataFrame:
+    detail, acc = evaluate(panel, fc, eval_origins)
+    for name, df in [("forecast_eval_detail", detail), ("forecast_accuracy", acc)]:
+        con.register("tmp_df", df)
+        con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM tmp_df")
+        con.unregister("tmp_df")
+    plot_wape(acc, path(cfg, "figures_dir") / "wape_by_model_xyz.png")
+    return acc
+
+
 def main() -> None:
     cfg = load_config()
     w = windows(cfg)
@@ -241,6 +264,13 @@ def main() -> None:
     con = connect(cfg)
     panel = load_panel(con, w.last_day)
     print(f"panel: {panel.n} series x {panel.Y.shape[1]} days")
+
+    if "--evaluate-only" in sys.argv:   # re-score stored forecasts without retraining
+        fc = con.execute("SELECT * FROM forecasts").df()
+        acc = write_eval(con, cfg, panel, fc, w.eval_origins)
+        con.close()
+        print(acc[acc.group_type == "all"][["model", "wape", "bias", "mase", "rmsse", "wrmsse"]].to_string(index=False))
+        return
 
     recs, logs = [], []
 
@@ -280,16 +310,13 @@ def main() -> None:
     fold_log = pd.DataFrame(logs)
     assert (fold_log["train_max_d"] < fold_log["test_min_d"]).all(), "leakage: training day >= forecast day"
 
-    detail, acc = evaluate(panel, fc, w.eval_origins)
-    for name, df in [("forecasts", fc), ("fold_log", fold_log), ("forecast_eval_detail", detail),
-                     ("forecast_accuracy", acc)]:
+    for name, df in [("forecasts", fc), ("fold_log", fold_log)]:
         con.register("tmp_df", df)
         con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM tmp_df")
         con.unregister("tmp_df")
+    acc = write_eval(con, cfg, panel, fc, w.eval_origins)
     con.close()
-
-    plot_wape(acc, path(cfg, "figures_dir") / "wape_by_model_xyz.png")
-    print(acc[acc.group_type == "all"][["model", "wape", "bias", "mase"]].to_string(index=False))
+    print(acc[acc.group_type == "all"][["model", "wape", "bias", "mase", "rmsse", "wrmsse"]].to_string(index=False))
 
 
 if __name__ == "__main__":

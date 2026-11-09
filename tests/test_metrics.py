@@ -37,6 +37,13 @@ def test_mase_zero_scale_is_nan():
     assert math.isnan(metrics.mase([1], [1], [0] * 14, 7))
 
 
+def test_rmsse():
+    # train diffs: 1,1,1,1,1,1,-4,-1,1 -> squares sum 1*6 + 16 + 1 + 1 = 24, mean over 9 = 24/9
+    # MSE of forecast: (1+1+1+1+0)/5 = 0.8 -> RMSSE = sqrt(0.8 / (24/9)) = sqrt(0.3)
+    assert metrics.rmsse(ACTUAL, FORECAST, TRAIN) == pytest.approx(math.sqrt(0.3))
+    assert math.isnan(metrics.rmsse([1], [1], [3, 3, 3]))
+
+
 def test_z_value():
     assert metrics.z_value(0.95) == pytest.approx(1.6448536, abs=1e-6)
     assert metrics.z_value(0.5) == pytest.approx(0.0)

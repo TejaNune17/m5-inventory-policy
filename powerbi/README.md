@@ -4,13 +4,14 @@ The pipeline writes every table the dashboard needs to `powerbi/data/` (`make re
 
 ## 1. Load data
 
-Home > Get data > Text/CSV. Load each file in `powerbi/data/`:
+Load each file in `powerbi/data/`. CSV files: Home > Get data > Text/CSV. `mart_policy_results.parquet`: Home > Get data > Parquet.
 
 | Table | Grain | Used on |
 |---|---|---|
-| `mart_kpi` | policy, base scenario | Page 1 |
-| `mart_policy_results` | scenario x policy x series | Pages 1, 4 |
-| `mart_service_cost_curve` | policy x target service level | Page 4 |
+| `mart_kpi` | safety-stock method x policy, base scenario | Page 1 |
+| `mart_policy_results` (Parquet) | scenario x policy x series | Pages 1, 4 |
+| `mart_service_cost_curve` | method x order cost x policy x target | Page 4 |
+| `mart_order_cost_sensitivity` | method x order cost x policy | Page 4 |
 | `mart_abc_xyz` | ABC x XYZ cell, all series | Page 2 |
 | `mart_forecast_accuracy` | model x fold x series | Page 3 |
 | `mart_forecast_summary` | model x grouping, pre-aggregated | QA only |
@@ -40,8 +41,9 @@ Create a blank table `_Measures` and add each measure from `measures.dax`.
 ## 4. Pages
 
 ### Page 1: Executive summary
-- Slicer: `mart_policy_results[scenario]`, single select, default `base`.
-- Cards: Fill Rate, Cycle Service Level, Avg Inventory Value, Total Cost, Cost Delta vs Naive %. Filter each card to policy `P2_forecast`, or put the cards in a small multiple by policy.
+- Slicers: `mart_policy_results[ss_method]` (default `empirical`) and `scenario_kind` (default `base`), both single select.
+- Cards: Fill Rate, Cycle Service Level, Total Cost, Cost Delta vs Static %. Filter each card to policy `P2_forecast`, or put the cards in a small multiple by policy.
+- Text box with the bootstrap CI from `docs/results.md` section 2. Power BI does not recompute it.
 - Clustered bar: axis `policy`, values Total Cost split into Holding Cost, Order Cost, Lost Margin (stacked).
 - Table: `mart_kpi`, all columns. This is the reference copy of the headline numbers.
 
@@ -54,12 +56,13 @@ Create a blank table `_Measures` and add each measure from `measures.dax`.
 - Slicers: `cat_id`, `abc`, `xyz`.
 - Clustered column: axis `model`, value WAPE.
 - Clustered column: axis `xyz`, legend `model`, value WAPE.
-- Table: `model`, WAPE, Bias, MASE.
+- Table: `model`, WAPE, Bias, MASE, RMSSE, RMSSE (revenue-weighted).
+- Slicer: `ets_status`, to compare models where ETS actually fit.
 - Line: axis `fold_start_date`, legend `model`, value WAPE.
 
 ### Page 4: Policy simulation
-- Line chart: x `mart_service_cost_curve[target_service_level]`, y `total_cost`, legend `policy`.
-- Scatter: x `fill_rate`, y `total_cost`, legend `policy`, same table.
+- Line chart: x `mart_service_cost_curve[cycle_service_level]` (achieved), y `total_cost`, legend `policy`. Slicers `ss_method` and `order_cost_per_order`. Add a constant line at 0.95 for the goal.
+- Clustered column from `mart_order_cost_sensitivity`: axis `order_cost_per_order`, legend `policy`, value `total_cost`.
 - What-if parameter `Target SL` (see `measures.dax`), shown as a slider. Cards: Selected SL Total Cost and Selected SL Fill Rate, by policy.
 - Lead-time slicers: `mart_policy_results[lead_time]` and `lead_time_sd`, with `scenario_kind` filtered to `lead_time` or `base`. Clustered column: axis `policy`, values Total Cost and Fill Rate.
 
