@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "M5"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d8416ac1-1404-4d33-93a2-d8c3481c6d42"
+  }
+}

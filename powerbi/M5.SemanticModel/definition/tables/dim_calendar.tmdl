@@ -1,0 +1,147 @@
+table dim_calendar
+	lineageTag: ccd8b947-027e-44e6-85f5-a450838bff3e
+
+	column d
+		dataType: int64
+		formatString: 0
+		lineageTag: 78ecb46f-c0b2-4307-80b3-a2ae708100f7
+		summarizeBy: sum
+		sourceColumn: d
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c67da25-4334-4e1f-8c05-fef8e43a9d75
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column wm_yr_wk
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ea35cc1-ac4b-4a13-b611-65eb3c37f122
+		summarizeBy: sum
+		sourceColumn: wm_yr_wk
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday
+		dataType: string
+		lineageTag: 70bf5843-0c98-4afb-a6bf-8be668b6c520
+		summarizeBy: none
+		sourceColumn: weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column wday
+		dataType: int64
+		formatString: 0
+		lineageTag: a436bade-1d7e-4b9b-8c2e-20e9e32fa6f3
+		summarizeBy: sum
+		sourceColumn: wday
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b854289-8b89-4d15-8168-5d9f9e728b67
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f486456-c85e-4e57-8a4c-189ea2dbb913
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name_1
+		dataType: string
+		lineageTag: 62c1b3fe-e7fa-4a8f-a1d2-bb84a5159ae2
+		summarizeBy: none
+		sourceColumn: event_name_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type_1
+		dataType: string
+		lineageTag: 6ebe4a94-adce-46b0-9c3d-1de1cce79857
+		summarizeBy: none
+		sourceColumn: event_type_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_name_2
+		dataType: string
+		lineageTag: 902c8539-13db-4dba-a704-6085eee23153
+		summarizeBy: none
+		sourceColumn: event_name_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type_2
+		dataType: string
+		lineageTag: bc583ec5-5b81-4c5f-ac5e-dfac5f4d066d
+		summarizeBy: none
+		sourceColumn: event_type_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_event
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c0d53d74-9d9e-4dc8-a36d-3ab66735eb6e
+		summarizeBy: none
+		sourceColumn: is_event
+
+		annotation SummarizationSetBy = Automatic
+
+	column snap_CA
+		dataType: int64
+		formatString: 0
+		lineageTag: abd98f07-e667-429f-a7ab-b618408055e2
+		summarizeBy: sum
+		sourceColumn: snap_CA
+
+		annotation SummarizationSetBy = Automatic
+
+	column snap_TX
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e762b28-eb35-432f-b55b-372e8edb3161
+		summarizeBy: sum
+		sourceColumn: snap_TX
+
+		annotation SummarizationSetBy = Automatic
+
+	column snap_WI
+		dataType: int64
+		formatString: 0
+		lineageTag: 10b151c8-f57a-47fa-97c4-1cef43cab5ad
+		summarizeBy: sum
+		sourceColumn: snap_WI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_calendar.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"d", Int64.Type}, {"date", type date}, {"wm_yr_wk", Int64.Type}, {"weekday", type text}, {"wday", Int64.Type}, {"month", Int64.Type}, {"year", Int64.Type}, {"event_name_1", type text}, {"event_type_1", type text}, {"event_name_2", type text}, {"event_type_2", type text}, {"is_event", type logical}, {"snap_CA", Int64.Type}, {"snap_TX", Int64.Type}, {"snap_WI", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,117 @@
+table mart_abc_xyz
+	lineageTag: 02b06865-4a70-4e8e-9775-7cd65b770c5d
+
+	column abc
+		dataType: string
+		lineageTag: c3e89c15-a0f4-4ea9-874e-828636656d38
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: aed476b3-00fb-4c35-916f-b9bed3f253ca
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column cell
+		dataType: string
+		lineageTag: b51ab28b-475b-4210-8a2d-72e68e6a4917
+		summarizeBy: none
+		sourceColumn: cell
+
+		annotation SummarizationSetBy = Automatic
+
+	column series
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7083242b-1fbe-4e01-8b6a-6439987ee884
+		summarizeBy: none
+		sourceColumn: series
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b02b33a7-5ab6-4beb-8fd6-f2d78ef94c58
+		summarizeBy: none
+		sourceColumn: series_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue
+		dataType: double
+		formatString: \$#,0
+		lineageTag: a73e7912-6342-477b-bb62-08bf38ec49ee
+		summarizeBy: none
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column revenue_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 59f35a34-611b-4742-a0af-b3f51d4f177e
+		summarizeBy: none
+		sourceColumn: revenue_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sample_series
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6337e1c4-5903-4fec-9341-c804ddf67245
+		summarizeBy: none
+		sourceColumn: sample_series
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_service_level
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9b96dc31-217d-44ad-a849-d34b8e7e1b6e
+		summarizeBy: none
+		sourceColumn: target_service_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column abc_label = SWITCH ( [abc], "A", "A · top sellers", "B", "B · mid sellers", "C", "C · slow sellers", [abc] )
+		dataType: string
+		lineageTag: 9e4f4bc0-f719-4855-906f-180f5b6fef86
+		summarizeBy: none
+		sortByColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz_label = SWITCH ( [xyz], "X", "X · steady", "Y", "Y · up and down", "Z", "Z · erratic", [xyz] )
+		dataType: string
+		lineageTag: ad83d9f9-a4b3-4abf-9ae7-9840f44d7dd1
+		summarizeBy: none
+		sortByColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_abc_xyz = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "mart_abc_xyz.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"abc", type text}, {"xyz", type text}, {"cell", type text}, {"series", Int64.Type}, {"series_share", type number}, {"revenue", type number}, {"revenue_share", type number}, {"sample_series", Int64.Type}, {"target_service_level", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

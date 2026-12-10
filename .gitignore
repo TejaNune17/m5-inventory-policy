@@ -7,3 +7,6 @@ data/processed/
 *.duckdb
 *.duckdb.wal
 .ipynb_checkpoints/
+# Power BI Desktop local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

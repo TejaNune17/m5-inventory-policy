@@ -1,0 +1,36 @@
+relationship a0719983-994a-4a2d-9566-6cd059263c92
+	fromColumn: mart_policy_results.item_id
+	toColumn: dim_item.item_id
+
+relationship 166cf475-7506-4026-8a3c-1ef0c4405632
+	fromColumn: mart_policy_results.store_id
+	toColumn: dim_store.store_id
+
+relationship 66a95cdc-3fdd-48f6-b4be-0ad064389515
+	fromColumn: mart_forecast_accuracy.item_id
+	toColumn: dim_item.item_id
+
+relationship ae583ae0-afc1-45b6-8142-5a10d6735878
+	fromColumn: mart_forecast_accuracy.store_id
+	toColumn: dim_store.store_id
+
+relationship be077f93-3af6-4239-a2cd-5c06c345c404
+	fromColumn: mart_forecast_accuracy.fold_start_date
+	toColumn: dim_calendar.date
+
+relationship 4800a6d0-534c-4e37-9d1b-38bcb36b9533
+	fromColumn: mart_policy_results.ss_method
+	toColumn: dim_ss_method.ss_method
+
+relationship b019e13c-f233-4bf7-b55d-8facbd329602
+	fromColumn: mart_kpi.ss_method
+	toColumn: dim_ss_method.ss_method
+
+relationship dbe1a653-83a6-465b-9b27-86acfecaba0c
+	fromColumn: mart_service_cost_curve.ss_method
+	toColumn: dim_ss_method.ss_method
+
+relationship 21459164-5ad9-4bf5-aded-3bc65fa486a7
+	fromColumn: mart_order_cost_sensitivity.ss_method
+	toColumn: dim_ss_method.ss_method
+

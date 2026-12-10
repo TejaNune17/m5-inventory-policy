@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures","dim_calendar","dim_item","dim_store","mart_abc_xyz","mart_forecast_accuracy","mart_forecast_summary","mart_kpi","mart_order_cost_sensitivity","mart_policy_results","mart_service_cost_curve","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_calendar
+ref table dim_item
+ref table dim_store
+ref table mart_abc_xyz
+ref table mart_forecast_accuracy
+ref table mart_forecast_summary
+ref table mart_kpi
+ref table mart_order_cost_sensitivity
+ref table mart_service_cost_curve
+ref table _Measures
+ref table mart_policy_results
+ref table dim_ss_method
+
+ref cultureInfo en-US
+

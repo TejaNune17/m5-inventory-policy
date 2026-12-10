@@ -1,0 +1,139 @@
+table _Measures
+	lineageTag: 4edd2958-1f05-4736-940a-42bb1b99a759
+
+	measure 'Units Demanded' = SUM ( mart_policy_results[units_demanded] )
+		formatString: #,0
+		lineageTag: a66382a5-b0f0-411a-92d2-f6c323bf56df
+
+	measure 'Units Sold' = SUM ( mart_policy_results[units_sold] )
+		formatString: #,0
+		lineageTag: a5174f50-2180-4c79-8095-6629bb10f047
+
+	measure 'Fill Rate' = DIVIDE ( [Units Sold], [Units Demanded] )
+		formatString: 0.00%
+		lineageTag: eca75a9c-d2d2-475e-a946-f7eea8004513
+
+	measure 'Cycle Service Level' = DIVIDE ( SUM ( mart_policy_results[cycles_ok] ), SUM ( mart_policy_results[cycles_evaluated] ) )
+		formatString: 0.0%
+		lineageTag: 247a9411-f738-4931-9ceb-bb74b159bb35
+
+	measure 'Stockout Days' = SUM ( mart_policy_results[stockout_days] )
+		formatString: #,0
+		lineageTag: 675ddb11-6b63-4c84-a69b-f3454767390c
+
+	measure 'Avg Inventory Value' = SUM ( mart_policy_results[avg_inventory_value] )
+		formatString: \$#,0
+		lineageTag: 33a1f88e-0650-4cac-9871-57f80afcbc1f
+
+	measure 'Holding Cost' = SUM ( mart_policy_results[holding_cost] )
+		formatString: \$#,0
+		lineageTag: b80a7a0d-3181-4fee-a6de-7613d169bc47
+
+	measure 'Order Cost' = SUM ( mart_policy_results[order_cost] )
+		formatString: \$#,0
+		lineageTag: f67dcffb-d39d-474d-a368-7b78ff3f81b9
+
+	measure 'Lost Margin' = SUM ( mart_policy_results[lost_margin] )
+		formatString: \$#,0
+		lineageTag: efc211f5-5780-4b1e-8a8f-c8d430c52f6e
+
+	measure 'Lost Sales Value' = SUM ( mart_policy_results[lost_sales_value] )
+		formatString: \$#,0
+		lineageTag: 1b8e3903-89e0-48e0-bf21-6d4618badb71
+
+	measure 'Total Cost' = [Holding Cost] + [Order Cost] + [Lost Margin]
+		formatString: \$#,0
+		lineageTag: 03b16b7c-09df-4c19-ad16-f7e3e4373846
+
+	measure 'Cost per Unit Sold' = DIVIDE ( [Total Cost], [Units Sold] )
+		formatString: \$#,0.00
+		lineageTag: 20d0e0d5-0249-4443-86dc-89e7c72da4a6
+
+	measure 'Cost Delta vs Naive %' =
+			VAR naive =
+			    CALCULATE ( [Total Cost], mart_policy_results[policy] = "P0_naive", REMOVEFILTERS ( mart_policy_results[policy_name] ) )
+			RETURN
+			    DIVIDE ( [Total Cost] - naive, naive )
+		formatString: 0.0%
+		lineageTag: 3a1a5405-e815-4553-8ba2-a58affd014a2
+
+	measure 'Cost Delta vs Static %' =
+			VAR static_cost =
+			    CALCULATE ( [Total Cost], mart_policy_results[policy] = "P1_static", REMOVEFILTERS ( mart_policy_results[policy_name] ) )
+			RETURN
+			    DIVIDE ( [Total Cost] - static_cost, static_cost )
+		formatString: 0.0%
+		lineageTag: ca194c1e-2627-40b7-a158-3cd0ef9e6e3d
+
+	measure WAPE = DIVIDE ( SUM ( mart_forecast_accuracy[sum_abs_err] ), SUM ( mart_forecast_accuracy[sum_actual] ) )
+		formatString: 0.0%
+		lineageTag: f9c02733-067f-487c-839f-a820a27ec33c
+
+	measure Bias = DIVIDE ( SUM ( mart_forecast_accuracy[sum_err] ), SUM ( mart_forecast_accuracy[sum_actual] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 8a22b43c-94b4-444e-8885-2bd2628a2d0e
+
+	measure MASE = AVERAGE ( mart_forecast_accuracy[mase] )
+		formatString: 0.000
+		lineageTag: fdd99fc7-70f3-4461-b571-bd625aa86066
+
+	measure RMSSE = AVERAGE ( mart_forecast_accuracy[rmsse] )
+		formatString: 0.000
+		lineageTag: 24bbcde7-bd07-463a-b1e4-a00233ca3427
+
+	measure 'RMSSE Revenue Weighted' =
+			DIVIDE (
+			    SUMX ( FILTER ( mart_forecast_accuracy, NOT ISBLANK ( mart_forecast_accuracy[rmsse] ) ),
+			           mart_forecast_accuracy[rmsse] * mart_forecast_accuracy[revenue] ),
+			    SUMX ( FILTER ( mart_forecast_accuracy, NOT ISBLANK ( mart_forecast_accuracy[rmsse] ) ),
+			           mart_forecast_accuracy[revenue] )
+			)
+		formatString: 0.000
+		lineageTag: f4fcb34b-68a5-4e0a-a168-24f9631c2d9f
+
+	measure 'Units Lost' = SUM ( mart_policy_results[units_lost] )
+		formatString: #,0
+		lineageTag: fa8e845b-07a5-495e-b658-3326da1b1e87
+
+	measure Orders = SUM ( mart_policy_results[n_orders] )
+		formatString: #,0
+		lineageTag: bff8cd86-cdd8-4e2d-b27a-026b3a5d88d3
+
+	measure 'COGS Sold' = SUMX ( mart_policy_results, mart_policy_results[units_sold] * mart_policy_results[unit_cost] )
+		formatString: \$#,0
+		lineageTag: 34747e0c-c4ee-4857-a3d2-39175f62a95c
+
+	/// Annualised: the simulation window is 13 x 28 = 364 days.
+	measure 'Inventory Turns' = DIVIDE ( [COGS Sold] * 365 / 364, [Avg Inventory Value] )
+		formatString: 0.00
+		lineageTag: 4e160d9c-ed4a-49e0-a528-e2b6effaace3
+
+	measure 'Days of Supply' = DIVIDE ( [Avg Inventory Value], [COGS Sold] / 364 )
+		formatString: 0.0
+		lineageTag: c6263766-4098-4b0d-8e96-6299f204aca7
+
+	measure 'Revenue Share' = SUM ( mart_abc_xyz[revenue_share] )
+		formatString: 0.0%
+		lineageTag: 5ea06269-8320-46ad-9cad-1e7cedd83088
+
+	column _dummy
+		dataType: int64
+		formatString: 0
+		lineageTag: 54831887-fb01-46ca-8bc0-794531e3c352
+		summarizeBy: sum
+		sourceColumn: _dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{"Column1", Int64.Type}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{"Column1", "_dummy"})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,232 @@
+table mart_kpi
+	lineageTag: ce069b2a-08c7-4d4a-a709-0e47cfc75a8c
+
+	column ss_method
+		dataType: string
+		lineageTag: 3dc54b1a-bd95-448e-987c-12c91cfa7759
+		summarizeBy: none
+		sourceColumn: ss_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy
+		dataType: string
+		lineageTag: 345ce646-a944-4454-8e4c-282e99d07738
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_series
+		dataType: int64
+		formatString: 0
+		lineageTag: e66911b1-9db5-4b29-a130-baf26663f3df
+		summarizeBy: sum
+		sourceColumn: n_series
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_demanded
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c882194-fe4c-4b21-adfe-46ed3a799489
+		summarizeBy: sum
+		sourceColumn: units_demanded
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 37fcc469-c7e1-4a40-9361-f7a806ffaa9b
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_lost
+		dataType: int64
+		formatString: 0
+		lineageTag: 09249010-ff61-4259-96df-1e24624ccfbc
+		summarizeBy: sum
+		sourceColumn: units_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate
+		dataType: double
+		lineageTag: a61c848f-2eea-4186-b6e0-de2565cf0865
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cycle_service_level
+		dataType: double
+		lineageTag: d6cd8142-5289-44a8-b360-cdc7c38f7dcb
+		summarizeBy: sum
+		sourceColumn: cycle_service_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cycles_evaluated
+		dataType: int64
+		formatString: 0
+		lineageTag: 175c3957-b9f8-4592-a563-03d740ff903b
+		summarizeBy: sum
+		sourceColumn: cycles_evaluated
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_orders
+		dataType: double
+		lineageTag: 9856c42d-480a-4a2a-a2c9-f729bd2961bb
+		summarizeBy: sum
+		sourceColumn: median_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stockout_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 255f654c-52ba-442d-b295-e5bc4df38d6d
+		summarizeBy: sum
+		sourceColumn: stockout_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b94bfb-5102-490d-a5a5-0a252aff17fe
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_inventory_value
+		dataType: double
+		lineageTag: 8137ddc6-4fa3-4783-827a-7235acbbf1ce
+		summarizeBy: sum
+		sourceColumn: avg_inventory_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column holding_cost
+		dataType: double
+		lineageTag: 19a297ca-8ee3-431d-bac8-5837419d6689
+		summarizeBy: sum
+		sourceColumn: holding_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_cost
+		dataType: double
+		lineageTag: 9d889519-9004-449a-bcf4-3190c55ab1c4
+		summarizeBy: sum
+		sourceColumn: order_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lost_margin
+		dataType: double
+		lineageTag: 1a48e8e8-2987-4a7c-97b8-707e26f6d06b
+		summarizeBy: sum
+		sourceColumn: lost_margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lost_sales_value
+		dataType: double
+		lineageTag: 6b675acb-e505-47b2-9955-3deba9c1ec34
+		summarizeBy: sum
+		sourceColumn: lost_sales_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 59f1fc4a-9aad-4784-bb59-8d771b8c62ce
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_per_unit_sold
+		dataType: double
+		lineageTag: 63266e3a-5b86-4a22-9e8b-4ebb1ce273f8
+		summarizeBy: sum
+		sourceColumn: cost_per_unit_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_cost_share
+		dataType: double
+		lineageTag: 4c23a988-a51f-42fe-836b-794c95786479
+		summarizeBy: sum
+		sourceColumn: order_cost_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_delta_vs_naive
+		dataType: double
+		lineageTag: 798b3d8e-8dae-49f5-ae03-f998290a518b
+		summarizeBy: sum
+		sourceColumn: cost_delta_vs_naive
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_delta_vs_static
+		dataType: double
+		lineageTag: 2c6ea28d-87e5-4bee-a3dc-8332ab326e2a
+		summarizeBy: sum
+		sourceColumn: cost_delta_vs_static
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column policy_name = SWITCH ( [policy], "P0_naive", "Recent-sales rule", "P1_static", "Long-history rule", "P2_forecast", "ML forecast ★", "P2_ma", "Moving-avg forecast", [policy] )
+		dataType: string
+		lineageTag: ae747a2c-810f-4487-9344-8e1836b4904a
+		summarizeBy: none
+		sortByColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_kpi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "mart_kpi.csv"),[Delimiter=",", Columns=22, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ss_method", type text}, {"policy", type text}, {"n_series", Int64.Type}, {"units_demanded", Int64.Type}, {"units_sold", Int64.Type}, {"units_lost", Int64.Type}, {"fill_rate", type number}, {"cycle_service_level", type number}, {"cycles_evaluated", Int64.Type}, {"median_orders", type number}, {"stockout_days", Int64.Type}, {"n_orders", Int64.Type}, {"avg_inventory_value", type number}, {"holding_cost", type number}, {"order_cost", type number}, {"lost_margin", type number}, {"lost_sales_value", type number}, {"total_cost", type number}, {"cost_per_unit_sold", type number}, {"order_cost_share", type number}, {"cost_delta_vs_naive", type number}, {"cost_delta_vs_static", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

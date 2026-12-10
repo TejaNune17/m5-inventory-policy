@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Users\tejan\m5-inventory-policy\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3f77ee3d-80ec-4fa5-a128-446693554978
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

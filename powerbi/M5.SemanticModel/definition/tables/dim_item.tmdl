@@ -1,0 +1,39 @@
+table dim_item
+	lineageTag: a0eac5a5-711e-4ac4-a890-38d5ef3dc8d7
+
+	column item_id
+		dataType: string
+		lineageTag: 5aee731a-630f-411a-97fe-33851f7ed496
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dept_id
+		dataType: string
+		lineageTag: 2ae748b7-4765-4a2c-b87c-286fba895da4
+		summarizeBy: none
+		sourceColumn: dept_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_id
+		dataType: string
+		lineageTag: 6431c536-955e-42bf-825a-50500a07df0e
+		summarizeBy: none
+		sourceColumn: cat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_item = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_item.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"item_id", type text}, {"dept_id", type text}, {"cat_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

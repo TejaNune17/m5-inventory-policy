@@ -1,0 +1,215 @@
+table mart_forecast_accuracy
+	lineageTag: 96f56c09-d170-413b-9566-f2e1cae84e2a
+
+	column model
+		dataType: string
+		lineageTag: 46072a5f-28c9-412e-930f-f68dd6fb31fe
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column fold_origin_d
+		dataType: int64
+		formatString: 0
+		lineageTag: 1521dc11-6207-40f4-93c7-657ac6db11d9
+		summarizeBy: sum
+		sourceColumn: fold_origin_d
+
+		annotation SummarizationSetBy = Automatic
+
+	column fold_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac9b112b-dbe4-47a2-8b8f-583bf8f2c2d7
+		summarizeBy: none
+		sourceColumn: fold_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column series_idx
+		dataType: int64
+		formatString: 0
+		lineageTag: 997d85b8-3fba-4d7f-b1b4-8bd53da64f84
+		summarizeBy: sum
+		sourceColumn: series_idx
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: string
+		lineageTag: f4aafe75-cee3-4ad5-adef-2411ca9bda25
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 82532dee-d7ef-49c5-b1e8-ecf54f8581b3
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc
+		dataType: string
+		lineageTag: 49bfd8d1-08d7-44f6-8f20-5b38067905bb
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: f166e58a-4c14-4bc2-af85-cd838f6ebc68
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column cell
+		dataType: string
+		lineageTag: c56eb524-7883-4684-96ef-9952453c3ec1
+		summarizeBy: none
+		sourceColumn: cell
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_id
+		dataType: string
+		lineageTag: fe377bda-000e-4961-aa9a-d5889dcdf72c
+		summarizeBy: none
+		sourceColumn: cat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ets_status
+		dataType: string
+		lineageTag: 335b3757-80aa-4553-bb5a-52736de6215e
+		summarizeBy: none
+		sourceColumn: ets_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: c145a2bf-3977-4a6f-98b9-d4fc53d04146
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sum_abs_err
+		dataType: double
+		lineageTag: 8be21f70-0b06-4689-9fb8-3165c2989089
+		summarizeBy: sum
+		sourceColumn: sum_abs_err
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sum_err
+		dataType: double
+		lineageTag: 7ec8bbbc-d2ec-45b4-b577-d0cc20d17c78
+		summarizeBy: sum
+		sourceColumn: sum_err
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sum_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: c44117a4-fd7e-47f5-ae9b-61f9e9246b6d
+		summarizeBy: sum
+		sourceColumn: sum_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column mae
+		dataType: double
+		lineageTag: 5a2f8b32-7c0b-4090-ac9b-2ad6d4f0f356
+		summarizeBy: sum
+		sourceColumn: mae
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mse
+		dataType: double
+		lineageTag: 342a77eb-51de-4e5a-a478-3defe6e39b41
+		summarizeBy: sum
+		sourceColumn: mse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mase_scale
+		dataType: double
+		lineageTag: 047f155c-68a7-42cf-9bcb-0d2b10869c63
+		summarizeBy: sum
+		sourceColumn: mase_scale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mase
+		dataType: double
+		lineageTag: 0ab3883f-b1fa-46c3-8d36-ddf7e1ae0545
+		summarizeBy: sum
+		sourceColumn: mase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rmsse_scale
+		dataType: double
+		lineageTag: be12ac43-61df-4139-87f9-c4ec91d2418c
+		summarizeBy: sum
+		sourceColumn: rmsse_scale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rmsse
+		dataType: double
+		lineageTag: dd44b6b0-695f-4e1d-91c7-1066fd3942d4
+		summarizeBy: sum
+		sourceColumn: rmsse
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column model_name = SWITCH ( [model], "naive", "Repeat yesterday", "snaive", "Same day last week", "ma28", "28-day average", "ets", "Smoothing (ETS)", "lgbm", "Machine learning ★", [model] )
+		dataType: string
+		lineageTag: 309a96e6-3f83-4581-b2af-a571097fa66c
+		summarizeBy: none
+		sortByColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_forecast_accuracy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "mart_forecast_accuracy.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"model", type text}, {"fold_origin_d", Int64.Type}, {"fold_start_date", type date}, {"series_idx", Int64.Type}, {"item_id", type text}, {"store_id", type text}, {"abc", type text}, {"xyz", type text}, {"cell", type text}, {"cat_id", type text}, {"ets_status", type text}, {"revenue", type number}, {"sum_abs_err", type number}, {"sum_err", type number}, {"sum_actual", Int64.Type}, {"mae", type number}, {"mse", type number}, {"mase_scale", type number}, {"mase", type number}, {"rmsse_scale", type number}, {"rmsse", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "page_intro",
+    "page_executive",
+    "page_segmentation",
+    "page_forecast",
+    "page_simulation"
+  ],
+  "activePageName": "page_intro"
+}

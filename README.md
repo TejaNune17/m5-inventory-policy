@@ -19,7 +19,9 @@ Limitation: M5 contains sales, not stock on hand. Inventory is simulated against
 
 ![Cost vs achieved cycle service level](docs/figures/service_cost_curve.png)
 
-Dashboard screenshot: TBD (`powerbi/screenshots/01_executive.png`, built from `powerbi/README.md`).
+Power BI report (opens on a plain-English "Start Here" page; [all pages](powerbi/screenshots/)):
+
+![Executive Summary page](powerbi/screenshots/01_executive.png)
 
 Full write-up: [docs/case_study.md](docs/case_study.md). All numbers: [docs/results.md](docs/results.md) (generated).
 

@@ -1,0 +1,31 @@
+table dim_store
+	lineageTag: 522d9c3a-ccec-428f-87fe-e25d8ea963e9
+
+	column store_id
+		dataType: string
+		lineageTag: 7beac53a-80f6-4177-bc51-2ea12b82ffdd
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_id
+		dataType: string
+		lineageTag: a4658982-c71c-40a8-b190-6615eaa33684
+		summarizeBy: none
+		sourceColumn: state_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_store.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", type text}, {"state_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

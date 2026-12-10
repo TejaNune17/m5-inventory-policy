@@ -1,0 +1,334 @@
+table mart_policy_results
+	lineageTag: 9f6e534c-5e6d-4bba-94b8-26012d1e69a8
+
+	column scenario
+		dataType: string
+		lineageTag: e2864900-ac0e-4942-8eeb-42e1df834152
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_kind
+		dataType: string
+		lineageTag: 863b50ca-fed4-4959-bca7-94896c396625
+		summarizeBy: none
+		sourceColumn: scenario_kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column ss_method
+		dataType: string
+		lineageTag: 4cc75a78-4a52-473c-8b21-3c50daf9f295
+		summarizeBy: none
+		sourceColumn: ss_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_service_level
+		dataType: double
+		lineageTag: fefe5132-4d60-4032-a3e2-b82b1147ba85
+		summarizeBy: none
+		sourceColumn: scenario_service_level
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time
+		dataType: int64
+		formatString: 0
+		lineageTag: f7892ba4-ec6b-468f-8748-43317b16ff8e
+		summarizeBy: sum
+		sourceColumn: lead_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_sd
+		dataType: int64
+		formatString: 0
+		lineageTag: 47e18622-cf77-4dc0-b287-ccd6ca42c913
+		summarizeBy: sum
+		sourceColumn: lead_time_sd
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_cost_per_order
+		dataType: double
+		lineageTag: 2cc57c91-d4ca-47b5-bc09-16bca3fc0039
+		summarizeBy: none
+		sourceColumn: order_cost_per_order
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column seed
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a66f36f-e2c5-4d6f-8a52-355f2c1854ac
+		summarizeBy: none
+		sourceColumn: seed
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy
+		dataType: string
+		lineageTag: e6809026-e3d7-40d1-9d09-b81894c5283c
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_idx
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c375bfb-cc07-43eb-bdfd-062ae0343a6f
+		summarizeBy: none
+		sourceColumn: series_idx
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: string
+		lineageTag: e93fe08e-ceb5-4b4c-afd1-3d86aa1080b6
+		summarizeBy: none
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 4a0ad515-d846-43b2-83ff-405e8c3486fa
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cat_id
+		dataType: string
+		lineageTag: 777571c7-21cd-4633-bee9-e7033b544187
+		summarizeBy: none
+		sourceColumn: cat_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc
+		dataType: string
+		lineageTag: e57eb257-c4b2-4670-8be0-46f32f6b3b53
+		summarizeBy: none
+		sourceColumn: abc
+
+		annotation SummarizationSetBy = Automatic
+
+	column xyz
+		dataType: string
+		lineageTag: b6f48448-b384-4986-ace3-cdec2b57e67a
+		summarizeBy: none
+		sourceColumn: xyz
+
+		annotation SummarizationSetBy = Automatic
+
+	column cell
+		dataType: string
+		lineageTag: 4167b9e2-ed83-4a2e-a8bb-8871167ebd0b
+		summarizeBy: none
+		sourceColumn: cell
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 5f035500-d00c-46c8-957b-1309394d9050
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_demanded
+		dataType: double
+		lineageTag: 1f26b8cc-ddf1-4eba-ba3e-72a0d26ddd6d
+		summarizeBy: sum
+		sourceColumn: units_demanded
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: double
+		lineageTag: 53b89476-924b-47a1-acce-2ccb38067b9a
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_lost
+		dataType: double
+		lineageTag: 6f1987af-9f8a-490a-815b-c81845ac6ea6
+		summarizeBy: sum
+		sourceColumn: units_lost
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate
+		dataType: double
+		lineageTag: 97d3d2ef-f499-4534-addc-dc9a3d7a0569
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column cycles_ok
+		dataType: int64
+		formatString: 0
+		lineageTag: c30fee94-8604-4c11-87a9-5dfcf202d4da
+		summarizeBy: sum
+		sourceColumn: cycles_ok
+
+		annotation SummarizationSetBy = Automatic
+
+	column cycles_evaluated
+		dataType: int64
+		formatString: 0
+		lineageTag: 43901f7e-8162-4f44-9c65-418e50d303f5
+		summarizeBy: sum
+		sourceColumn: cycles_evaluated
+
+		annotation SummarizationSetBy = Automatic
+
+	column cycle_service_level
+		dataType: double
+		lineageTag: 769b71a8-4dfb-4c44-a4e9-06da039243d8
+		summarizeBy: none
+		sourceColumn: cycle_service_level
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 7aebe387-5aae-4b91-8af2-7a32432b4cb1
+		summarizeBy: sum
+		sourceColumn: stockout_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 65e2e543-b929-4365-84e7-61bfed05514d
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_on_hand
+		dataType: double
+		lineageTag: 240b8150-9dac-48ee-93d3-f447e03abf78
+		summarizeBy: sum
+		sourceColumn: avg_on_hand
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_inventory_value
+		dataType: double
+		lineageTag: 9d799cbe-7be0-4b52-9c05-e6d8de7b9b18
+		summarizeBy: sum
+		sourceColumn: avg_inventory_value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column holding_cost
+		dataType: double
+		lineageTag: ba3f090d-3d5a-4155-aff4-3da42602d423
+		summarizeBy: sum
+		sourceColumn: holding_cost
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_cost
+		dataType: double
+		lineageTag: 7c67fc2a-9822-4e9b-ba52-b168dc0f4a75
+		summarizeBy: sum
+		sourceColumn: order_cost
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column lost_margin
+		dataType: double
+		lineageTag: 6bd4369b-3cf4-4249-9c24-4b3cc6d2c2fb
+		summarizeBy: sum
+		sourceColumn: lost_margin
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column lost_sales_value
+		dataType: double
+		lineageTag: 811f61bd-a76b-4d62-824b-1c4801e80d44
+		summarizeBy: sum
+		sourceColumn: lost_sales_value
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_cost
+		dataType: double
+		lineageTag: adcb1ea2-38b1-46eb-adac-32000c2eec67
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		lineageTag: 4f03ae5d-c772-4b16-81f4-a071d7ac4ef3
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy_name = SWITCH ( [policy], "P0_naive", "Recent-sales rule", "P1_static", "Long-history rule", "P2_forecast", "ML forecast ★", "P2_ma", "Moving-avg forecast", [policy] )
+		dataType: string
+		lineageTag: 304a4bbe-6b9b-4a3b-b5ee-27e7c91761da
+		summarizeBy: none
+		sortByColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_policy_results = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "mart_policy_results.parquet")),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"scenario", type text}, {"scenario_kind", type text}, {"ss_method", type text}, {"scenario_service_level", type number}, {"lead_time", Int64.Type}, {"lead_time_sd", Int64.Type}, {"order_cost_per_order", type number}, {"seed", Int64.Type}, {"policy", type text}, {"series_idx", Int64.Type}, {"item_id", type text}, {"store_id", type text}, {"cat_id", type text}, {"abc", type text}, {"xyz", type text}, {"cell", type text}, {"unit_cost", type number}, {"units_demanded", type number}, {"units_sold", type number}, {"units_lost", type number}, {"fill_rate", type number}, {"cycles_ok", Int64.Type}, {"cycles_evaluated", Int64.Type}, {"cycle_service_level", type number}, {"stockout_days", Int64.Type}, {"n_orders", Int64.Type}, {"avg_on_hand", type number}, {"avg_inventory_value", type number}, {"holding_cost", type number}, {"order_cost", type number}, {"lost_margin", type number}, {"lost_sales_value", type number}, {"total_cost", type number}, {"revenue", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

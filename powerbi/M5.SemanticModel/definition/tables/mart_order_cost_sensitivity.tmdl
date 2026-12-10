@@ -1,0 +1,118 @@
+table mart_order_cost_sensitivity
+	lineageTag: c92da1a6-88d7-4a15-80e1-513c6e7d03a9
+
+	column ss_method
+		dataType: string
+		lineageTag: dd55be42-84f9-4b2b-a98b-58e701dbbc4d
+		summarizeBy: none
+		sourceColumn: ss_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_cost_per_order
+		dataType: double
+		lineageTag: 812a5a68-a8f0-437f-a770-9d93f8841e33
+		summarizeBy: sum
+		sourceColumn: order_cost_per_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column policy
+		dataType: string
+		lineageTag: 64740307-287a-444e-8607-201cd497dc58
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_orders
+		dataType: double
+		lineageTag: aa6a99ee-ad86-45c5-8e66-69dc8bd325c2
+		summarizeBy: sum
+		sourceColumn: median_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cycles_evaluated
+		dataType: int64
+		formatString: 0
+		lineageTag: b3b637e9-8095-4caa-9d1e-9b65db26370a
+		summarizeBy: sum
+		sourceColumn: cycles_evaluated
+
+		annotation SummarizationSetBy = Automatic
+
+	column fill_rate
+		dataType: double
+		lineageTag: 8682b6a4-ed01-4a8c-9fce-3f188f515eac
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cycle_service_level
+		dataType: double
+		lineageTag: f20a4759-42fb-4c1d-b9b3-dd090408ffa1
+		summarizeBy: sum
+		sourceColumn: cycle_service_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_cost_share
+		dataType: double
+		lineageTag: 6f86fde6-c8b9-4e79-9403-68096f12a337
+		summarizeBy: sum
+		sourceColumn: order_cost_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 96dee837-914a-4b1c-9861-e653fb554709
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_delta_vs_static
+		dataType: double
+		lineageTag: 1da8e8f0-e317-4267-9a78-2a4ce9ac0080
+		summarizeBy: sum
+		sourceColumn: cost_delta_vs_static
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column policy_name = SWITCH ( [policy], "P0_naive", "Recent-sales rule", "P1_static", "Long-history rule", "P2_forecast", "ML forecast ★", "P2_ma", "Moving-avg forecast", [policy] )
+		dataType: string
+		lineageTag: 628fe7a3-7a57-4956-9111-51f907f7269e
+		summarizeBy: none
+		sortByColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_order_cost_sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "mart_order_cost_sensitivity.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ss_method", type text}, {"order_cost_per_order", type number}, {"policy", type text}, {"median_orders", type number}, {"cycles_evaluated", Int64.Type}, {"fill_rate", type number}, {"cycle_service_level", type number}, {"order_cost_share", type number}, {"total_cost", type number}, {"cost_delta_vs_static", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

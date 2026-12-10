@@ -1,0 +1,332 @@
+{
+  "name": "M5 Inventory Dark",
+  "dataColors": [
+    "#43A47A",
+    "#3B82F6",
+    "#F59E0B",
+    "#8B5CF6",
+    "#94A3B8",
+    "#EF4444",
+    "#06B6D4",
+    "#EC4899"
+  ],
+  "background": "#111A2B",
+  "foreground": "#E6EDF7",
+  "tableAccent": "#3B82F6",
+  "backgroundLight": "#16223A",
+  "backgroundNeutral": "#22304A",
+  "foregroundNeutralSecondary": "#9FB0C8",
+  "foregroundNeutralTertiary": "#5B6B85",
+  "textClasses": {
+    "callout": {
+      "color": "#F8FAFC",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "title": {
+      "color": "#E6EDF7",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "header": {
+      "color": "#E6EDF7",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "label": {
+      "color": "#C9D4E5",
+      "fontFace": "Segoe UI"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#C9D4E5"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#26344B"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#111A2B"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#16223A"
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "total": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#16223A"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#26344B"
+              }
+            }
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#16223A"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#111A2B"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#111A2B"
+              }
+            },
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "subTotals": [
+          {
+            "backColor": {
+              "solid": {
+                "color": "#16223A"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            }
+          }
+        ],
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            },
+            "gridVerticalColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": "#22304A"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF7"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#16223A"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#9FB0C8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "outline": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "borderCustom": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "fillCustom": [
+          {
+            "$id": "default",
+            "transparency": 100
+          }
+        ],
+        "shadowCustom": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

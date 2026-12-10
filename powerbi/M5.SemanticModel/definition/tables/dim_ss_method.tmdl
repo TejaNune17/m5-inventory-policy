@@ -1,0 +1,18 @@
+table dim_ss_method
+	lineageTag: fb6ce06b-7162-484f-ad0f-e24d5e489f00
+
+	column ss_method
+		dataType: string
+		lineageTag: 41ae2ab7-81b2-4db9-a60f-a7351d82f49a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ss_method]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_ss_method = calculated
+		mode: import
+		source = DATATABLE ( "ss_method", STRING, { { "empirical" }, { "normal" } } )
+
+	annotation PBI_Id = fbe74246a68c442aae129d37039ccc39
+
